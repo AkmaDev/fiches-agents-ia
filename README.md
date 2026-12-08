@@ -88,4 +88,3 @@ Le contenu vit entièrement dans `data/`. Ajouter une règle revient à ajouter 
 ## Auteurs
 
 Fiches tenues par Manassé AKPOVI, rédigées avec l'aide de Claude (Anthropic).
-Le design reprend celui d'un projet précédent, le SDTE, et s'inspire de la structure de lecture de canada.ca.
