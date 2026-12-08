@@ -1,0 +1,112 @@
+[
+  {
+    "id": "prefactor",
+    "titre": "How to inventory the AI agents you already run",
+    "organisme": "Prefactor (Matt Doughty), getreadyforagents.com",
+    "url": "https://www.getreadyforagents.com/guides/inventory-your-ai-agents/",
+    "datePage": "mis à jour le 11 juin 2026",
+    "fiabilite": "éditeur",
+    "note": "Éditeur qui vend un registre d'agents.",
+    "luLe": "2026-12-08"
+  },
+  {
+    "id": "dtd",
+    "titre": "Shadow AI agent discovery runbook",
+    "organisme": "Digital Thought Disruption (Paul Bryant)",
+    "url": "https://digitalthoughtdisruption.com/2026/07/29/shadow-ai-agent-discovery-runbook/",
+    "datePage": "mis à jour le 20 août 2026",
+    "fiabilite": "praticien",
+    "note": "Le texte annonce « six evidence planes » mais son tableau en liste sept.",
+    "luLe": "2026-12-08"
+  },
+  {
+    "id": "fiveeyes",
+    "titre": "Adoption prudente de l'IA agentive",
+    "organisme": "Centre canadien pour la cybersécurité, avec ACSC, CISA, NSA, NCSC-NZ, NCSC-UK",
+    "url": "https://www.cyber.gc.ca/fr/orientation/adoption-prudente-lia-agentive",
+    "datePage": "publication conjointe de 2026",
+    "fiabilite": "officiel",
+    "note": "Version française officielle, à citer en priorité.",
+    "luLe": "2026-12-08"
+  },
+  {
+    "id": "ms-counts",
+    "titre": "Understand agent counts across admin surfaces",
+    "organisme": "Microsoft Learn (Power Platform)",
+    "url": "https://learn.microsoft.com/en-us/power-platform/admin/inventory-agent-counts",
+    "datePage": "mis à jour le 30 octobre 2026",
+    "fiabilite": "officiel",
+    "note": "Officiel pour décrire les produits Microsoft.",
+    "luLe": "2026-12-08"
+  },
+  {
+    "id": "ms-a365",
+    "titre": "Agent Registry overview (Microsoft Agent 365)",
+    "organisme": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview",
+    "datePage": "mis à jour le 16 novembre 2026",
+    "fiabilite": "officiel",
+    "note": "L'API Graph associée est en préversion.",
+    "luLe": "2026-12-08"
+  },
+  {
+    "id": "ms-entra",
+    "titre": "Agent owners, sponsors, and managers (Entra Agent ID)",
+    "organisme": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/entra/agent-id/agent-owners-sponsors-managers",
+    "datePage": "mis à jour le 3 septembre 2026",
+    "fiabilite": "officiel",
+    "note": "",
+    "luLe": "2026-12-08"
+  },
+  {
+    "id": "ms-insidetrack",
+    "titre": "Governing AI agents at scale: lessons from our journey at Microsoft",
+    "organisme": "Microsoft Inside Track",
+    "url": "https://www.microsoft.com/insidetrack/blog/governing-ai-agents-at-scale-lessons-from-our-journey-at-microsoft/",
+    "datePage": "21 mai 2026",
+    "fiabilite": "éditeur",
+    "note": "Cas réel, mais raconté par l'éditeur lui-même.",
+    "luLe": "2026-12-08"
+  },
+  {
+    "id": "ms-agt",
+    "titre": "Agent Discovery: Finding Shadow AI in Your Organization (tutoriel 29)",
+    "organisme": "Microsoft, Agent Governance Toolkit",
+    "url": "https://microsoft.github.io/agent-governance-toolkit/tutorials/29-agent-discovery/",
+    "datePage": "non daté",
+    "fiabilite": "officiel",
+    "note": "Fiable pour décrire l'outil lui-même.",
+    "luLe": "2026-12-08"
+  },
+  {
+    "id": "omb",
+    "titre": "2025 Federal Agency AI Use Case Inventory, dictionnaire des données",
+    "organisme": "OMB, gouvernement fédéral américain (GitHub ombegov)",
+    "url": "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/blob/main/Validation/data_dictionary.md",
+    "datePage": "inventaire 2025",
+    "fiabilite": "officiel",
+    "note": "Inventaire des usages de l'IA, pas des agents un par un. Défense et renseignement exclus.",
+    "luLe": "2026-12-06"
+  },
+  {
+    "id": "fsi",
+    "titre": "FSI-AgentGov, contrôle 3.1 : Agent Inventory and Metadata Management",
+    "organisme": "FSI Agent Governance Team (auteurs anonymes)",
+    "url": "https://judeper.github.io/FSI-AgentGov/controls/pillar-3-reporting/3.1-agent-inventory-and-metadata-management/",
+    "datePage": "v1.6.2, octobre 2026",
+    "fiabilite": "fragile",
+    "note": "Le site signale lui-même des erreurs trouvées en novembre 2026. Bon modèle de structure, pas une autorité.",
+    "luLe": "2026-12-08"
+  },
+  {
+    "id": "labo",
+    "titre": "Labo FinBot : 4 outils de découverte face à 18 éléments connus",
+    "organisme": "Labo personnel, 7 décembre 2026, sur OWASP FinBot (vrais agents OpenAI)",
+    "url": "https://github.com/GenAI-Security-Project/finbot-ctf",
+    "datePage": "7 décembre 2026",
+    "fiabilite": "labo",
+    "note": "Un seul terrain, cas cachés par nous-mêmes, outils lancés selon leur documentation.",
+    "luLe": "2026-12-07"
+  }
+]

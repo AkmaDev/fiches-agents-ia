@@ -1,0 +1,799 @@
+[
+  {
+    "id": "OC-01",
+    "theme": "ou-chercher",
+    "enonce": "Commencer l'inventaire par la dépense : trois mois de factures des fournisseurs de modèles.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "prefactor",
+        "section": "Before you start",
+        "extrait": "LLM API spend is the strongest discovery signal",
+        "traductionFr": "La dépense en API de LLM est le signal de découverte le plus fort."
+      },
+      {
+        "sourceId": "prefactor",
+        "section": "Steps › 1. Follow the spend",
+        "extrait": "Pull three months of billing for OpenAI, Anthropic, Azure OpenAI, Bedrock, Vertex, and any LLM gateway.",
+        "traductionFr": "Récupérer trois mois de facturation OpenAI, Anthropic, Azure OpenAI, Bedrock, Vertex et de toute passerelle LLM."
+      }
+    ],
+    "pourquoi": "Un agent qui fonctionne coûte de l'argent, même s'il n'est déclaré nulle part.",
+    "voirAussi": [
+      "OC-02",
+      "LA-01"
+    ]
+  },
+  {
+    "id": "OC-02",
+    "theme": "ou-chercher",
+    "enonce": "Regarder aussi les notes de frais et les cartes bancaires de l'entreprise : les projets pilotes s'y cachent.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "prefactor",
+        "section": "Steps › 1. Follow the spend",
+        "extrait": "Expense-report API charges on corporate cards count",
+        "traductionFr": "Les frais d'API passés en note de frais sur des cartes d'entreprise comptent."
+      }
+    ],
+    "pourquoi": "Une équipe qui teste un agent paie souvent avec une carte, hors du contrat principal.",
+    "voirAussi": [
+      "OC-01"
+    ]
+  },
+  {
+    "id": "OC-03",
+    "theme": "ou-chercher",
+    "enonce": "Le réseau est souvent le moyen le plus rapide de savoir où chercher.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "dtd",
+        "section": "Runbook Stage: Discover Model-Provider API Traffic",
+        "extrait": "Network telemetry is often the fastest way to identify where to look",
+        "traductionFr": "La télémétrie réseau est souvent le moyen le plus rapide d'identifier où regarder."
+      }
+    ],
+    "pourquoi": "Les journaux DNS et proxy montrent quels serveurs parlent aux fournisseurs d'IA. Ils indiquent où creuser, pas ce que fait l'agent.",
+    "voirAussi": [
+      "AM-02"
+    ]
+  },
+  {
+    "id": "OC-04",
+    "theme": "ou-chercher",
+    "enonce": "Ne pas oublier les automatisations no-code et celles intégrées aux logiciels SaaS.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "prefactor",
+        "section": "Common pitfalls",
+        "extrait": "Skipping no-code and SaaS-native automations because they don't look like engineering",
+        "traductionFr": "Oublier les automatisations no-code et natives des SaaS parce qu'elles ne ressemblent pas à de l'ingénierie."
+      }
+    ],
+    "pourquoi": "Un agent créé en quelques clics par un métier est un agent comme un autre.",
+    "voirAussi": [
+      "OC-05"
+    ]
+  },
+  {
+    "id": "OC-05",
+    "theme": "ou-chercher",
+    "enonce": "Dans une organisation qui crée ses agents en low-code (Copilot Studio, Power Automate…), la console d'administration de la plateforme est probablement la source la plus riche.",
+    "etiquette": "déduction",
+    "citations": [],
+    "pourquoi": "Les agents y sont créés, donc la plateforme les connaît. Aucune des sources lues ne dit de commencer par là : c'est un raisonnement à valider sur le terrain.",
+    "voirAussi": [
+      "RE-02",
+      "RE-03"
+    ]
+  },
+  {
+    "id": "TA-01",
+    "theme": "trace-agent",
+    "enonce": "Aucun signal seul ne prouve qu'un agent existe : il faut croiser plusieurs sources.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "dtd",
+        "section": "Runbook Stage: Correlate Evidence and Score Candidate Agents",
+        "extrait": "No single signal proves that an agent exists.",
+        "traductionFr": "Aucun signal seul ne prouve qu'un agent existe."
+      },
+      {
+        "sourceId": "fiveeyes",
+        "section": "Exploiter les agents de façon sécuritaire › Surveillance et vérification",
+        "extrait": "Mettre en œuvre plusieurs mécanismes de surveillance indépendants pour comparer et corroborer les rapports des agents avec les journaux système",
+        "traductionFr": ""
+      }
+    ],
+    "pourquoi": "Chaque source a ses angles morts. Deux sources indépendantes qui se recoupent valent mieux qu'un outil.",
+    "voirAussi": [
+      "TA-02",
+      "CP-01"
+    ]
+  },
+  {
+    "id": "TA-02",
+    "theme": "trace-agent",
+    "enonce": "Une trace mène à un suspect (une clé, un compte, un poste), puis l'enquête mène à l'agent : trace, suspect, propriétaire, agent, registre.",
+    "etiquette": "déduction",
+    "citations": [],
+    "pourquoi": "Synthèse des sources de cette fiche. Exemple du labo : la facture montre des appels, la clé désigne un projet, l'équipe du projet montre le script.",
+    "voirAussi": [
+      "TA-01",
+      "TA-03"
+    ]
+  },
+  {
+    "id": "TA-03",
+    "theme": "trace-agent",
+    "enonce": "Passer en revue les comptes de service et les jetons, et repérer ceux dont l'activité semble automatique mais irrégulière.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "prefactor",
+        "section": "Steps › 2. Sweep service accounts and tokens",
+        "extrait": "bursts at odd hours, novel API combinations",
+        "traductionFr": "des pics à des heures inhabituelles, des combinaisons d'API nouvelles"
+      },
+      {
+        "sourceId": "prefactor",
+        "section": "Steps › 2. Sweep service accounts and tokens",
+        "extrait": "the unexplained remainder is your shadow-agent candidate list",
+        "traductionFr": "ce qui reste inexpliqué est ta liste de candidats agents fantômes"
+      }
+    ],
+    "pourquoi": "Ce sont les indices qu'il s'agit d'une machine plutôt que d'un humain.",
+    "voirAussi": [
+      "TA-04"
+    ]
+  },
+  {
+    "id": "TA-04",
+    "theme": "trace-agent",
+    "enonce": "Demander aux équipes de déclarer leurs agents, avec une amnistie.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "prefactor",
+        "section": "Steps › 3",
+        "extrait": "Ask, with amnesty",
+        "traductionFr": "Demander, avec amnistie"
+      }
+    ],
+    "pourquoi": "Personne ne déclare un agent s'il risque une sanction. Les humains voient ce qu'aucune machine ne voit : pourquoi l'agent existe et qui s'en occupe.",
+    "voirAussi": [
+      "AM-01"
+    ]
+  },
+  {
+    "id": "RE-01",
+    "theme": "reconcilier",
+    "enonce": "Comparer régulièrement le registre et les agents réellement actifs.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "fiveeyes",
+        "section": "Concevoir des agents sécurisés › Gestion de l'identité",
+        "extrait": "vérifier périodiquement la concordance entre le registre et l'ensemble des agents actifs",
+        "traductionFr": ""
+      },
+      {
+        "sourceId": "fsi",
+        "section": "Contrôle 3.1 (section exacte non relevée)",
+        "extrait": "Perform at least weekly reconciliation between discovery sources and the system of record",
+        "traductionFr": "Réconcilier au moins chaque semaine les sources de découverte et le registre de référence."
+      }
+    ],
+    "pourquoi": "Un inventaire fait une seule fois se périme en quelques semaines.",
+    "voirAussi": [
+      "PR-01"
+    ]
+  },
+  {
+    "id": "RE-02",
+    "theme": "reconcilier",
+    "enonce": "Deux consoles Microsoft ne donnent pas le même nombre d'agents, et c'est normal : chacune compte un périmètre différent.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "ms-counts",
+        "section": "Power Platform inventory vs. Microsoft 365 admin center",
+        "extrait": "you might notice that the agent counts differ across them",
+        "traductionFr": "tu remarqueras peut-être que le nombre d'agents diffère d'une console à l'autre"
+      },
+      {
+        "sourceId": "ms-counts",
+        "section": "Power Platform inventory vs. Microsoft 365 admin center",
+        "extrait": "Each number is correct within its own context.",
+        "traductionFr": "Chaque nombre est juste dans son propre contexte."
+      }
+    ],
+    "pourquoi": "Un écart de chiffres n'est pas une anomalie en soi. Il faut savoir quel périmètre chaque console compte.",
+    "voirAussi": [
+      "RE-03"
+    ]
+  },
+  {
+    "id": "RE-03",
+    "theme": "reconcilier",
+    "enonce": "Un agent publié peut ne pas apparaître dans le registre Agent 365, et le registre compte à part les agents gérés hors d'Agent 365.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "ms-a365",
+        "section": "Agent Registry",
+        "extrait": "Publishing the agent in Copilot Studio alone might not make it visible in the admin center.",
+        "traductionFr": "Publier l'agent dans Copilot Studio ne suffit pas toujours à le rendre visible dans le centre d'administration."
+      },
+      {
+        "sourceId": "ms-a365",
+        "section": "Summary cards › Unmanaged agents",
+        "extrait": "without its risk protection and observability",
+        "traductionFr": "sans sa protection contre les risques ni son observabilité"
+      }
+    ],
+    "pourquoi": "Même chez Microsoft, le registre ne remplace pas l'enquête.",
+    "voirAussi": [
+      "RE-02",
+      "OC-05"
+    ]
+  },
+  {
+    "id": "RG-01",
+    "theme": "registre",
+    "enonce": "Premier passage : une fiche courte par agent, avec 9 champs. L'exhaustivité compte plus que le détail.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "prefactor",
+        "section": "Steps › 4. Record each agent against a fixed schema",
+        "extrait": "name, owner, purpose in one sentence, systems and data it reads, systems it writes, credentials it uses, framework or platform, deployment location, and current status",
+        "traductionFr": "nom, propriétaire, finalité en une phrase, systèmes et données lus, systèmes modifiés, identifiants utilisés, framework ou plateforme, lieu de déploiement, statut"
+      },
+      {
+        "sourceId": "prefactor",
+        "section": "Steps › 4. Record each agent against a fixed schema",
+        "extrait": "completeness beats depth",
+        "traductionFr": "l'exhaustivité compte plus que la profondeur"
+      }
+    ],
+    "pourquoi": "Mieux vaut 100 fiches courtes que 10 fiches parfaites et 90 agents oubliés.",
+    "voirAussi": [
+      "RG-02"
+    ]
+  },
+  {
+    "id": "RG-02",
+    "theme": "registre",
+    "enonce": "Prévoir un propriétaire suppléant : Microsoft le permet, FSI-AgentGov l'exige pour les agents les plus sensibles.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "ms-entra",
+        "section": "Owners",
+        "extrait": "Multiple owners can be assigned for backup coverage.",
+        "traductionFr": "Plusieurs propriétaires peuvent être désignés pour assurer une suppléance."
+      },
+      {
+        "sourceId": "fsi",
+        "section": "Canonical Inventory Metadata Schema",
+        "extrait": "Owner / Backup Owner",
+        "traductionFr": "Propriétaire / Propriétaire suppléant"
+      }
+    ],
+    "pourquoi": "Un agent partagé devient orphelin quand son créateur part.",
+    "voirAussi": [
+      "RG-03"
+    ]
+  },
+  {
+    "id": "RG-03",
+    "theme": "registre",
+    "enonce": "Un agent partagé devient orphelin quand on supprime le compte de son créateur.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "ms-a365",
+        "section": "Agents without owners",
+        "extrait": "Shared agents can become ownerless when you delete the user who created them",
+        "traductionFr": "Les agents partagés peuvent se retrouver sans propriétaire quand on supprime l'utilisateur qui les a créés."
+      },
+      {
+        "sourceId": "ms-insidetrack",
+        "section": "Securing control through agent lifecycles",
+        "extrait": "delete them when they leave the organization",
+        "traductionFr": "les supprimer quand ils quittent l'organisation (agents des employés)"
+      }
+    ],
+    "pourquoi": "Les départs de salariés fabriquent des agents sans responsable.",
+    "voirAussi": [
+      "RG-02"
+    ]
+  },
+  {
+    "id": "RG-04",
+    "theme": "registre",
+    "enonce": "Pour chaque agent, noter qui peut l'arrêter et comment.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "ms-entra",
+        "section": "Owners › Owner responsibilities",
+        "extrait": "Like sponsors, they can disable and delete agent identities that are no longer needed.",
+        "traductionFr": "Comme les sponsors, ils peuvent désactiver et supprimer les identités d'agents devenues inutiles."
+      },
+      {
+        "sourceId": "omb",
+        "section": "Champ des cas à fort impact",
+        "extrait": "hi_failsafe_presence",
+        "traductionFr": "présence d'un mécanisme de coupure"
+      }
+    ],
+    "pourquoi": "Le jour d'un incident, on n'a pas le temps de chercher qui a le droit d'arrêter l'agent.",
+    "voirAussi": [
+      "CP-04"
+    ]
+  },
+  {
+    "id": "RG-05",
+    "theme": "registre",
+    "enonce": "Garder la trace de l'approbation : qui a dit oui, et quand.",
+    "etiquette": "à vérifier",
+    "citations": [
+      {
+        "sourceId": "fsi",
+        "section": "Canonical Inventory Metadata Schema",
+        "extrait": "Approval Record",
+        "traductionFr": "Référence d'approbation"
+      }
+    ],
+    "pourquoi": "Seule une source fragile le demande explicitement. Microsoft ne prévoit pas de registre des approbations dans les pages lues.",
+    "voirAussi": [
+      "RG-01"
+    ]
+  },
+  {
+    "id": "CP-01",
+    "theme": "certitude-preuves",
+    "enonce": "Classer chaque trouvaille par niveau de certitude : Confirmed, Probable, Possible, Registered and expected, False positive.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "dtd",
+        "section": "Runbook Stage: Correlate Evidence and Score Candidate Agents",
+        "extrait": "Repository, package, image, destination, or billing signal without proof of execution or autonomy",
+        "traductionFr": "Niveau Possible : un signal (dépôt, paquet, image, destination, facture) sans preuve d'exécution ni d'autonomie."
+      },
+      {
+        "sourceId": "dtd",
+        "section": "Runbook Stage: Correlate Evidence and Score Candidate Agents",
+        "extrait": "Confidence is separate from impact.",
+        "traductionFr": "La confiance est distincte de l'impact."
+      }
+    ],
+    "pourquoi": "Dire « possible » au lieu de « trouvé » évite de couper un service sur un simple indice.",
+    "voirAussi": [
+      "CP-02"
+    ]
+  },
+  {
+    "id": "CP-02",
+    "theme": "certitude-preuves",
+    "enonce": "Priorité d'enquête = confiance de la preuve × impact maximal atteignable. C'est un tri, pas un calcul de risque exact.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "dtd",
+        "section": "Runbook Stage: Correlate Evidence and Score Candidate Agents",
+        "extrait": "This is a triage model, not a mathematical risk guarantee.",
+        "traductionFr": "C'est un modèle de tri, pas une garantie mathématique du risque."
+      }
+    ],
+    "pourquoi": "Un agent « possible » qui peut écrire dans la paie passe avant un agent « confirmé » qui lit la météo.",
+    "voirAussi": [
+      "CP-01"
+    ]
+  },
+  {
+    "id": "CP-03",
+    "theme": "certitude-preuves",
+    "enonce": "Protéger les preuves avant de confiner un agent.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "dtd",
+        "section": "Prerequisites and Safety Checks",
+        "extrait": "establish investigative authority and protect the evidence",
+        "traductionFr": "établir l'autorité d'enquête et protéger les preuves"
+      },
+      {
+        "sourceId": "dtd",
+        "section": "Containment Without Destroying Evidence",
+        "extrait": "preserving enough state to determine what happened",
+        "traductionFr": "en conservant assez d'état pour établir ce qui s'est passé"
+      }
+    ],
+    "pourquoi": "Couper trop vite efface ce qui permet de comprendre. Exception : si l'agent cause un dommage en cours, la sécurité passe d'abord.",
+    "voirAussi": [
+      "CP-04"
+    ]
+  },
+  {
+    "id": "CP-04",
+    "theme": "certitude-preuves",
+    "enonce": "Toute demande de suppression de journaux est mise en quarantaine jusqu'à validation humaine.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "fiveeyes",
+        "section": "Exploiter les agents de façon sécuritaire › Avec intervention humaine",
+        "extrait": "Mettre en quarantaine les demandes de suppression de journaux ou de dossiers d'audit",
+        "traductionFr": ""
+      }
+    ],
+    "pourquoi": "Un agent compromis cherchera à effacer ses traces.",
+    "voirAussi": [
+      "CP-03"
+    ]
+  },
+  {
+    "id": "PV-01",
+    "theme": "prevenir",
+    "enonce": "Refuser l'accès à tout agent ou à toute clé qui ne figure pas dans le registre.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "fiveeyes",
+        "section": "Concevoir des agents sécurisés › Gestion de l'identité",
+        "extrait": "Refuser l'accès à tout agent ou à toute clé cryptographique qui ne figure pas dans le registre de confiance",
+        "traductionFr": ""
+      }
+    ],
+    "pourquoi": "Le registre devient une porte, pas une photo.",
+    "voirAussi": [
+      "PV-02"
+    ]
+  },
+  {
+    "id": "PV-02",
+    "theme": "prevenir",
+    "enonce": "Relier l'inscription au registre à quelque chose dont les équipes ont besoin : délivrance des identifiants, pipeline de déploiement ou imputation des coûts.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "prefactor",
+        "section": "Steps › 6. Make the registry self-maintaining",
+        "extrait": "Tie registration to something teams already need",
+        "traductionFr": "Relier l'inscription à quelque chose dont les équipes ont déjà besoin"
+      },
+      {
+        "sourceId": "prefactor",
+        "section": "Steps › 6. Make the registry self-maintaining",
+        "extrait": "an unregistered agent is also an agent that cannot ship",
+        "traductionFr": "un agent non inscrit est aussi un agent qui ne peut pas être mis en service"
+      }
+    ],
+    "pourquoi": "Sans point de blocage, le registre redevient un tableur périmé.",
+    "voirAussi": [
+      "PV-01",
+      "PV-03"
+    ]
+  },
+  {
+    "id": "PV-03",
+    "theme": "prevenir",
+    "enonce": "Si les clés ne sont délivrées qu'aux agents inscrits, un agent fantôme qui en demande une laisse une trace de refus.",
+    "etiquette": "déduction",
+    "citations": [],
+    "pourquoi": "La prévention crée elle-même une source de détection. À vérifier dans un vrai système (par exemple les journaux d'un coffre de secrets).",
+    "voirAussi": [
+      "PV-01",
+      "PV-02"
+    ]
+  },
+  {
+    "id": "LO-01",
+    "theme": "lire-outil",
+    "enonce": "Avant d'interpréter un résultat nul, lire ce que l'outil cherche : un zéro veut dire « rien là où il regardait ».",
+    "etiquette": "labo",
+    "citations": [
+      {
+        "sourceId": "ms-agt",
+        "section": "Step 2: Scan Local Processes",
+        "extrait": "matching command-line patterns against 11 known frameworks",
+        "traductionFr": "en comparant les lignes de commande à 11 frameworks connus"
+      },
+      {
+        "sourceId": "ms-agt",
+        "section": "Step 3: Scan Filesystem for Config Artifacts",
+        "extrait": "The config scanner walks directories looking for agent configuration files",
+        "traductionFr": "Le scanner de configuration parcourt les dossiers à la recherche de fichiers de configuration d'agents"
+      },
+      {
+        "sourceId": "dtd",
+        "section": "Common Failure Modes",
+        "extrait": "Hunting Only for Famous Framework Names",
+        "traductionFr": "Ne chasser que les noms de frameworks célèbres"
+      }
+    ],
+    "pourquoi": "Labo : l'outil Microsoft a trouvé 0 élément sur 18. Les agents FinBot tournent sous gunicorn, sans nom de framework dans la ligne de commande ni fichier de configuration reconnu. L'outil a fonctionné comme prévu, c'est le terrain qui ne contenait pas ses signaux.",
+    "voirAussi": [
+      "LO-02"
+    ]
+  },
+  {
+    "id": "LO-02",
+    "theme": "lire-outil",
+    "enonce": "Une réconciliation automatique ne compare que les clés qu'elle connaît : identifiants ou empreintes, pas forcément les noms.",
+    "etiquette": "labo",
+    "citations": [
+      {
+        "sourceId": "ms-agt",
+        "section": "Step 5: Reconcile Against Your Registry",
+        "extrait": "The reconciler compares discovered agents against your governance registry to find shadow agents",
+        "traductionFr": "Le réconciliateur compare les agents découverts au registre de gouvernance pour trouver les agents fantômes."
+      }
+    ],
+    "pourquoi": "Labo : notre registre déclaré listait des noms, l'outil attendait des identifiants (DID) ou des empreintes. Il a répondu qu'il n'y avait aucun agent dans l'inventaire.",
+    "voirAussi": [
+      "LO-01"
+    ]
+  },
+  {
+    "id": "LO-03",
+    "theme": "lire-outil",
+    "enonce": "Toujours relire le fichier : les outils se trompent d'étiquette.",
+    "etiquette": "labo",
+    "citations": [],
+    "pourquoi": "Labo : ai-bom a bien trouvé les 7 agents, mais il les a étiquetés « CrewAI » 111 fois, alors que FinBot n'utilise pas CrewAI.",
+    "voirAussi": [
+      "LO-04"
+    ]
+  },
+  {
+    "id": "LO-04",
+    "theme": "lire-outil",
+    "enonce": "Un outil qui relie le trafic par fournisseur, et non par programme, peut « expliquer » un agent fantôme par le mauvais code.",
+    "etiquette": "labo",
+    "citations": [],
+    "pourquoi": "Labo : AgentDiscover a vu les appels réels vers OpenAI, mais il a rattaché le programme fantôme au code du dépôt. Il a aussi classé « actif » un agent jamais lancé (le zombie).",
+    "voirAussi": [
+      "LA-01"
+    ]
+  },
+  {
+    "id": "LA-01",
+    "theme": "angles-morts",
+    "enonce": "Sur le terrain de test, aucun des 4 outils n'a trouvé l'agent fantôme : il n'apparaissait que dans la facture du fournisseur.",
+    "etiquette": "labo",
+    "citations": [],
+    "pourquoi": "Un seul terrain, cas cachés par nous-mêmes. Mais c'est cohérent avec la règle « commencer par la dépense ».",
+    "voirAussi": [
+      "OC-01",
+      "TA-01"
+    ]
+  },
+  {
+    "id": "AM-01",
+    "theme": "angles-morts",
+    "enonce": "Un agent sur un ordinateur personnel, avec une clé personnelle, depuis chez soi, est invisible pour l'entreprise tant qu'il ne touche pas à ses données.",
+    "etiquette": "déduction",
+    "citations": [],
+    "pourquoi": "Ni facture, ni réseau, ni console de l'entreprise. Seuls les accès aux données (messagerie, fichiers) ou les déclarations le révèlent.",
+    "voirAussi": [
+      "TA-04"
+    ]
+  },
+  {
+    "id": "AM-02",
+    "theme": "angles-morts",
+    "enonce": "Le réseau voit l'adresse appelée, pas le contenu. Et une IA intégrée dans un logiciel envoie son trafic vers ce logiciel, pas vers le fournisseur d'IA.",
+    "etiquette": "déduction",
+    "citations": [],
+    "pourquoi": "Le trafic est chiffré. Un intermédiaire (passerelle, Azure OpenAI de l'entreprise) masque aussi le fournisseur final.",
+    "voirAussi": [
+      "OC-03"
+    ]
+  },
+  {
+    "id": "AM-03",
+    "theme": "angles-morts",
+    "enonce": "Un inventaire public d'usages de l'IA n'est pas un registre d'agents.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "omb",
+        "section": "Dictionnaire des données",
+        "extrait": "hi_failsafe_presence",
+        "traductionFr": "Exemple de champ : présence d'un mécanisme de coupure, pour les usages à fort impact."
+      }
+    ],
+    "pourquoi": "L'inventaire fédéral américain recense des usages, pas des agents un par un, et exclut la Défense et le renseignement. Ses champs restent un bon modèle.",
+    "voirAussi": [
+      "RG-04"
+    ]
+  },
+  {
+    "id": "IA-01",
+    "theme": "identite-acces",
+    "enonce": "Chaque agent a sa propre identité, vérifiable, avec ses propres clés : pas de compte ni de clé partagés.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "fiveeyes",
+        "section": "Concevoir des agents sécurisés › Gestion de l'identité",
+        "extrait": "chaque agent comme une entité de sécurité distincte, possédant une identité vérifiable sur le plan cryptographique",
+        "traductionFr": ""
+      },
+      {
+        "sourceId": "fiveeyes",
+        "section": "Risques › Usurpation d'identité et personnification d'agent",
+        "extrait": "les partagent entre plusieurs agents ou les protègent de manière inadéquate",
+        "traductionFr": ""
+      }
+    ],
+    "pourquoi": "Sans identité propre, impossible de savoir quel agent a fait quoi, ni de couper un seul agent sans couper les autres.",
+    "voirAussi": [
+      "PV-01",
+      "IA-02"
+    ]
+  },
+  {
+    "id": "IA-02",
+    "theme": "identite-acces",
+    "enonce": "Limiter les droits de chaque agent au strict minimum nécessaire à ses tâches approuvées.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "fiveeyes",
+        "section": "Concevoir des agents sécurisés › Gestion de l'identité",
+        "extrait": "limiter les autorisations des agents au strict minimum nécessaire à l'exécution des tâches approuvées",
+        "traductionFr": ""
+      }
+    ],
+    "pourquoi": "Un agent ne garde pas les accès obtenus pendant ses essais. Moins de droits, moins de dégâts possibles.",
+    "voirAussi": [
+      "IA-03"
+    ]
+  },
+  {
+    "id": "IA-03",
+    "theme": "identite-acces",
+    "enonce": "Interdire à un agent de modifier ses propres droits ou de déléguer sans approbation.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "fiveeyes",
+        "section": "Développer des agents sécurisés › Gérer les composantes tierces",
+        "extrait": "Interdire aux agents de modifier leurs propres privilèges",
+        "traductionFr": ""
+      }
+    ],
+    "pourquoi": "Sinon le registre décrit des droits qui ne sont plus les vrais.",
+    "voirAussi": [
+      "IA-02",
+      "JS-03"
+    ]
+  },
+  {
+    "id": "IA-04",
+    "theme": "identite-acces",
+    "enonce": "Tenir aussi un registre des outils et composants tiers, et limiter les agents à une liste d'outils approuvés.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "fiveeyes",
+        "section": "Développer des agents sécurisés › Gérer les composantes tierces",
+        "extrait": "Maintenir un registre de confiance des composantes tierces",
+        "traductionFr": ""
+      },
+      {
+        "sourceId": "fiveeyes",
+        "section": "Développer des agents sécurisés › Gérer les composantes tierces",
+        "extrait": "Restreindre l'utilisation des outils à une liste d'autorisation approuvée d'outils et de versions",
+        "traductionFr": ""
+      }
+    ],
+    "pourquoi": "Un agent est aussi dangereux que les outils qu'il peut appeler (serveurs MCP, API, connecteurs).",
+    "voirAussi": [
+      "RG-01"
+    ]
+  },
+  {
+    "id": "JS-01",
+    "theme": "journaux",
+    "enonce": "Centraliser les journaux de toutes les interactions entre agents.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "fiveeyes",
+        "section": "Développer des agents sécurisés › Responsabilisation",
+        "extrait": "Mettre en œuvre des journaux de vérification centralisés couvrant toutes les interactions entre agents",
+        "traductionFr": ""
+      }
+    ],
+    "pourquoi": "Sans journaux centralisés, impossible de reconstituer une chaîne d'actions après un incident.",
+    "voirAussi": [
+      "JS-02",
+      "CP-04"
+    ]
+  },
+  {
+    "id": "JS-02",
+    "theme": "journaux",
+    "enonce": "Un agent ne doit jamais pouvoir écrire dans ses propres journaux.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "fiveeyes",
+        "section": "Déployer les agents de façon sécurisée › Isolation",
+        "extrait": "Isoler les agents dans des enclaves ne disposant d'aucun accès en écriture aux journaux",
+        "traductionFr": ""
+      }
+    ],
+    "pourquoi": "Un journal qu'on peut modifier n'est plus une preuve.",
+    "voirAussi": [
+      "CP-04",
+      "JS-01"
+    ]
+  },
+  {
+    "id": "JS-03",
+    "theme": "journaux",
+    "enonce": "Surveiller et journaliser chaque changement d'identité ou de droits d'un agent.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "fiveeyes",
+        "section": "Exploiter les agents de façon sécuritaire › Surveillance et vérification",
+        "extrait": "Assurer la surveillance et la journalisation des changements d'identité et de privilèges",
+        "traductionFr": ""
+      }
+    ],
+    "pourquoi": "C'est là qu'on voit une dérive, une usurpation ou une erreur de configuration.",
+    "voirAussi": [
+      "IA-03"
+    ]
+  },
+  {
+    "id": "JS-04",
+    "theme": "journaux",
+    "enonce": "Détecter les écarts entre ce qu'un agent est censé faire et ce qu'il fait vraiment.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "fiveeyes",
+        "section": "Exploiter les agents de façon sécuritaire › Surveillance et vérification",
+        "extrait": "Établir des mécanismes de détection des anomalies permettant de relever les divergences entre les intentions déclarées et les comportements observés",
+        "traductionFr": ""
+      }
+    ],
+    "pourquoi": "C'est la réconciliation appliquée au comportement : le registre dit une chose, les journaux en montrent une autre.",
+    "voirAussi": [
+      "RE-01"
+    ]
+  },
+  {
+    "id": "JS-05",
+    "theme": "journaux",
+    "enonce": "Combiner vérifications manuelles et analyse automatique des journaux.",
+    "etiquette": "sourcé",
+    "citations": [
+      {
+        "sourceId": "fiveeyes",
+        "section": "Exploiter les agents de façon sécuritaire › Surveillance et vérification",
+        "extrait": "Mettre en place des pratiques de vérification combinant des vérifications manuelles à l'analyse automatisée des journaux système",
+        "traductionFr": ""
+      }
+    ],
+    "pourquoi": "L'automatique couvre le volume, l'humain juge ce qui ne colle pas. Le labo l'a montré : aucun outil n'a tout vu.",
+    "voirAussi": [
+      "TA-01",
+      "LA-01"
+    ]
+  }
+]

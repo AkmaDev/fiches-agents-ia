@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "ou-chercher",
+    "titre": "Où chercher",
+    "resume": "Les sources qui révèlent des agents : dépense, réseau, no-code, consoles."
+  },
+  {
+    "slug": "trace-agent",
+    "titre": "De la trace à l'agent",
+    "resume": "Comment passer d'un indice à un agent identifié, avec un propriétaire."
+  },
+  {
+    "slug": "reconcilier",
+    "titre": "Réconcilier",
+    "resume": "Comparer ce qui est déclaré et ce qui tourne, et lire les écarts correctement."
+  },
+  {
+    "slug": "registre",
+    "titre": "Les champs du registre",
+    "resume": "Ce qu'une fiche d'agent doit contenir, et pourquoi."
+  },
+  {
+    "slug": "certitude-preuves",
+    "titre": "Certitude et preuves",
+    "resume": "Noter son niveau de certitude, prioriser, protéger les preuves."
+  },
+  {
+    "slug": "prevenir",
+    "titre": "Prévenir",
+    "resume": "Rendre l'existence d'agents non inscrits difficile."
+  },
+  {
+    "slug": "identite-acces",
+    "titre": "Identité et accès",
+    "resume": "Une identité par agent, des droits minimaux, des outils approuvés."
+  },
+  {
+    "slug": "journaux",
+    "titre": "Journaux et surveillance",
+    "resume": "Garder des traces fiables et comparer l'attendu au réel."
+  },
+  {
+    "slug": "lire-outil",
+    "titre": "Lire un outil avant de le croire",
+    "resume": "Leçons du labo : ce que les outils de découverte voient et ratent."
+  },
+  {
+    "slug": "angles-morts",
+    "titre": "Angles morts",
+    "resume": "Ce que personne ne voit, et pourquoi le registre et les entretiens restent indispensables."
+  }
+]
